@@ -1,5 +1,7 @@
 package menu;
-
+import java.util.Scanner;
+import model.Conta;
+import model.Usuario;
 public class MenuBancario {
 
        public static void main(String[] args) {
@@ -22,13 +24,13 @@ public class MenuBancario {
 
                    switch (menu) {
                     case 1:
-                         System.out.printf("Saldo atual: R$%.2f%n",getSaldo());
+                        
                         break;
                     case 2:
-                        Depositar();
+                        
                         break;
                     case 3:
-                        Sacar();
+                       
                         break;
                     case 4:
                         System.out.println("Atendimento encerrado!");
@@ -40,6 +42,5 @@ public class MenuBancario {
                 }
 
     } while (menu!=4); 
-   
- }
+  }
 }
