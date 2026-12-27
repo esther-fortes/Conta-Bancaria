@@ -1,12 +1,12 @@
 package menu;
 import java.util.Scanner;
 import model.Conta;
-import model.Usuario;
-public class MenuBancario {
 
-       public static void main(String[] args) {
-        
-         Scanner ler = new Scanner(System.in);
+public class MenuBancario {
+     Scanner ler = new Scanner(System.in);
+
+       public void menuBancario(Conta conta) {
+    
          int menu;
          
     System.out.println("Olá, como posso te ajudar hoje?");
@@ -16,7 +16,8 @@ public class MenuBancario {
 				"1 - Saldo\n"+
 				"2 - Depósitar\n"+
 				"3 - Sacar\n"+
-				"4 - Sair\n"+
+                "4 - Meus dados\n"+
+				"0 - Sair\n"+
                 "-------------------\n"+
 				"Escolha uma opção: ");
 
@@ -24,15 +25,27 @@ public class MenuBancario {
 
                    switch (menu) {
                     case 1:
-                        
+                        conta.consultarSaldo();
                         break;
+
                     case 2:
-                        
+                      System.out.print("Digite o valor: ");
+                      double deposito = ler.nextDouble();
+
+                      conta.Depositar(deposito);
                         break;
+
                     case 3:
-                       
+                        System.out.print("Digite o valor: ");
+                        double saque = ler.nextDouble();
+
+                        conta.Sacar(saque);
                         break;
-                    case 4:
+
+                    case 4: 
+                        conta.mostrarDados();
+                    
+                    case 0:
                         System.out.println("Atendimento encerrado!");
                         break;
                 
@@ -41,6 +54,8 @@ public class MenuBancario {
                         break;
                 }
 
-    } while (menu!=4); 
+    } while (menu!=0); 
+
+     ler.close();
   }
 }

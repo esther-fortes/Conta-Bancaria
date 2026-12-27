@@ -29,7 +29,7 @@ public class Conta {
     }
 
     public void Sacar(double saque){
-    
+       
         if (saque <= 0) {
              System.out.println("Valor inválido.");
             return;
@@ -43,5 +43,12 @@ public class Conta {
 
     public void consultarSaldo(){
         System.out.printf("Saldo atual: R$ %.2f%n", saldo);
+    }
+
+      public void mostrarDados(){
+        System.out.println("Nome: "+usuario.getNome() +
+                           "CPF: "+usuario.getCpf()+
+                           "Email: "+usuario.getEmail()
+        );
     }
 }

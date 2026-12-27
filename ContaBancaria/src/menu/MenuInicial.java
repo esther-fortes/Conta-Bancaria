@@ -1,10 +1,12 @@
 package menu;
 import java.util.Scanner;
 import model.Usuario;
+import model.Conta;
 
 public class MenuInicial {
     Scanner scanner = new Scanner(System.in);
     private Usuario usuario;
+    private Conta conta;
 
     public void menuinicial (){
         int opcao;
@@ -40,16 +42,24 @@ public class MenuInicial {
     }
 
     public void login(){
-        System.out.print("Login: ");
-        String login = scanner.nextLine();
+        
+        if (usuario == null) {
+            System.out.println("Nenhum usuário cadastrado!");
+            System.out.println("Faça seu cadastro primeiro.");
+            return;
+        }
+    
+        System.out.print("Email: ");
+        String email = scanner.nextLine();
 
         System.out.print("Senha: ");
         String senha = scanner.nextLine();
 
-        if (usuario.autenticar(login, senha)) {
+        if (usuario.autenticar(email, senha)) {
 
-            System.out.println("Bem-vinda(o), " + usuario.getNome());
-            
+            System.out.println("\nBem-vinda(o), " + usuario.getNome());
+           MenuBancario menu = new MenuBancario();
+            menu.menuBancario(conta);
         } else {
               System.out.println("Login ou senha incorretos!");
               menuinicial();
@@ -63,13 +73,14 @@ public class MenuInicial {
         System.out.print("CPF: ");
         String cpf = scanner.nextLine();
         
-        System.out.print("Login: ");
-        String login = scanner.nextLine();
+        System.out.print("Email: ");
+        String email = scanner.nextLine();
         
         System.out.print("Senha: ");
         String senha = scanner.nextLine();
         
-       usuario = new Usuario( nome, cpf, login, senha );
-           
+       usuario = new Usuario( nome, cpf, email, senha );
+       conta = new Conta(0f,usuario);
+           System.out.println("Cadastro realizado.");
     }
 }
