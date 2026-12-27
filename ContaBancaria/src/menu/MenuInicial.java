@@ -4,9 +4,15 @@ import model.Usuario;
 import model.Conta;
 
 public class MenuInicial {
-    Scanner scanner = new Scanner(System.in);
+   private Scanner scanner;
     private Usuario usuario;
     private Conta conta;
+
+    public MenuInicial(Scanner scanner, Usuario usuario, Conta conta) {
+        this.scanner = scanner;
+        this.usuario = usuario;
+        this.conta = conta;
+    }
 
     public void menuinicial (){
         int opcao;
@@ -58,7 +64,7 @@ public class MenuInicial {
         if (usuario.autenticar(email, senha)) {
 
             System.out.println("\nBem-vinda(o), " + usuario.getNome());
-           MenuBancario menu = new MenuBancario();
+           MenuBancario menu = new MenuBancario(scanner);
             menu.menuBancario(conta);
         } else {
               System.out.println("Login ou senha incorretos!");
@@ -82,5 +88,8 @@ public class MenuInicial {
        usuario = new Usuario( nome, cpf, email, senha );
        conta = new Conta(0f,usuario);
            System.out.println("Cadastro realizado.");
+
+            MenuBancario menu = new MenuBancario(scanner);
+            menu.menuBancario(conta);
     }
 }

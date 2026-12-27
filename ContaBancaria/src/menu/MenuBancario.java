@@ -3,7 +3,12 @@ import java.util.Scanner;
 import model.Conta;
 
 public class MenuBancario {
-     Scanner ler = new Scanner(System.in);
+   private Scanner scanner;
+
+   
+       public MenuBancario(Scanner scanner) {
+    this.scanner = scanner;
+}
 
        public void menuBancario(Conta conta) {
     
@@ -16,12 +21,13 @@ public class MenuBancario {
 				"1 - Saldo\n"+
 				"2 - Depósitar\n"+
 				"3 - Sacar\n"+
-                "4 - Meus dados\n"+
+                "4 - Transferir\n"+
+                "5 - Meus dados \n"+
 				"0 - Sair\n"+
                 "-------------------\n"+
 				"Escolha uma opção: ");
 
-                menu = ler.nextInt();
+                menu = scanner.nextInt();
 
                    switch (menu) {
                     case 1:
@@ -30,21 +36,32 @@ public class MenuBancario {
 
                     case 2:
                       System.out.print("Digite o valor: ");
-                      double deposito = ler.nextDouble();
+                      double deposito = scanner.nextDouble();
 
                       conta.Depositar(deposito);
                         break;
 
                     case 3:
                         System.out.print("Digite o valor: ");
-                        double saque = ler.nextDouble();
+                        double saque = scanner.nextDouble();
 
                         conta.Sacar(saque);
                         break;
 
                     case 4: 
-                        conta.mostrarDados();
+                       scanner.nextLine();
+                       System.out.println("Digite a chave de transferencia: ");
+                       String chave = scanner.nextLine();
                     
+                       System.out.println("Digite o valor: ");
+                       double valor = scanner.nextDouble();
+                     
+                       conta.transferir(valor,chave);
+                       break;
+
+                    case 5: 
+                    conta.mostrarDados();
+                        break;
                     case 0:
                         System.out.println("Atendimento encerrado!");
                         break;
@@ -55,7 +72,5 @@ public class MenuBancario {
                 }
 
     } while (menu!=0); 
-
-     ler.close();
   }
 }

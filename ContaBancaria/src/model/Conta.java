@@ -41,14 +41,34 @@ public class Conta {
         }
     }
 
+    public void transferir(double transferir, String chave){
+           
+        if (chave.isBlank()) {
+            System.out.println("Chave inválida.");
+            return;
+        }
+                     
+        if (transferir <= 0) {
+            System.out.println("Valor inválido.");
+            return;
+        }
+        else if (transferir > saldo) {
+            System.out.println("Saldo indisponivel para transferencia.");
+            return;
+        } else {
+            System.out.println("Enviado com sucesso!");
+            saldo-=transferir;
+        }
+    }
+
     public void consultarSaldo(){
         System.out.printf("Saldo atual: R$ %.2f%n", saldo);
     }
 
       public void mostrarDados(){
-        System.out.println("Nome: "+usuario.getNome() +
-                           "CPF: "+usuario.getCpf()+
-                           "Email: "+usuario.getEmail()
+        System.out.println("\nNome: "+usuario.getNome() +
+                           "\nCPF: "+usuario.getCpf()+
+                           "\nEmail: "+usuario.getEmail()
         );
     }
 }
